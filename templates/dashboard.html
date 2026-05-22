@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Expense Tracker{% endblock %}
+
+{% block content %}
+<header class="dashboard-header fade-in">
+    <div>
+        <p class="eyebrow">Expense Tracker</p>
+        <h1>Hello, {{ username }} 👋</h1>
+    </div>
+    <a href="{{ url_for('logout') }}" class="btn btn-ghost">Logout</a>
+</header>
+
+<div class="dashboard-grid">
+    <!-- Summary card -->
+    <section class="card glass stat-card fade-in" style="animation-delay: 0.05s">
+        <p class="stat-label">Total spent</p>
+        <p class="stat-value" id="totalAmount">$0.00</p>
+        <p class="stat-hint">All your recorded expenses</p>
+    </section>
+
+    <!-- Add expense form -->
+    <section class="card glass form-card fade-in" style="animation-delay: 0.1s">
+        <h2>Add expense</h2>
+        <form id="expenseForm" class="form">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" placeholder="e.g. Grocery shopping" required>
+
+            <label for="amount">Amount ($)</label>
+            <input type="number" id="amount" name="amount" placeholder="0.00" min="0.01" step="0.01" required>
+
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                {% for cat in categories %}
+                <option value="{{ cat }}">{{ cat }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="btn btn-primary">Add expense</button>
+        </form>
+        <p id="formMessage" class="form-message" role="status"></p>
+    </section>
+
+    <!-- Expense list -->
+    <section class="card glass list-card fade-in" style="animation-delay: 0.15s">
+        <div class="list-header">
+            <h2>Your expenses</h2>
+            <span class="badge" id="expenseCount">0</span>
+        </div>
+        <ul id="expenseList" class="expense-list">
+            <li class="empty-state" id="emptyState">No expenses yet. Add your first one!</li>
+        </ul>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

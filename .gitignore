@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# SQLite (optional — remove this line if you want to commit an empty DB)
+expenses.db
